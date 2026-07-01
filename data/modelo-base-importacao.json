@@ -1,0 +1,28 @@
+{
+  "version": "modelo-importacao-1.0",
+  "updatedAt": "2026-07-01",
+  "source": "Modelo para preenchimento",
+  "items": [
+    {
+      "id": "novo-procedimento",
+      "types": [
+        "outros"
+      ],
+      "keywords": [
+        "palavra-chave"
+      ],
+      "questions": [
+        "Pergunta de conferência."
+      ],
+      "procedures": [
+        "Procedimento a conferir."
+      ],
+      "alerts": [
+        "Alerta importante."
+      ],
+      "references": [
+        "Fonte, artigo ou item do POP."
+      ]
+    }
+  ]
+}

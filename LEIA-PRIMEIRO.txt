@@ -1,0 +1,17 @@
+HISTÓRICO POLICIAL OFFLINE - PWA v1.2
+
+PACOTE CORRETO PARA PUBLICAR NO GITHUB
+
+1. Publique no GitHub somente os arquivos e pastas deste pacote público.
+2. Não envie ao GitHub o arquivo base-pop-bm-2026-importacao-local.json.
+3. Ative o GitHub Pages e abra o aplicativo uma vez com internet.
+4. No aplicativo, entre em "Base de procedimentos".
+5. Selecione no aparelho o arquivo base-pop-bm-2026-importacao-local.json.
+6. Toque em "Importar e ativar base".
+7. A base será armazenada apenas no navegador e continuará disponível offline.
+
+IMPORTANTE
+- O POP fornecido informa destinação ao público interno.
+- A base POP não deve ficar em repositório público.
+- Faça backup dos históricos e mantenha o JSON do POP guardado em local seguro.
+- O aplicativo é apoio de consulta e redação; revise tudo antes do uso oficial.

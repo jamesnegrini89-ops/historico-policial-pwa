@@ -1,0 +1,202 @@
+{
+  "version": "exemplo-1.0",
+  "updatedAt": "2026-07-01",
+  "source": "Base demonstrativa genérica — substituir por conteúdo revisado",
+  "notice": "Não representa POP oficial nem parecer jurídico.",
+  "items": [
+    {
+      "id": "registro-geral",
+      "types": [
+        "*"
+      ],
+      "keywords": [],
+      "questions": [
+        "A narrativa está em ordem cronológica?",
+        "Foi diferenciado o que foi constatado do que foi apenas declarado por terceiros?"
+      ],
+      "procedures": [
+        "Registrar data, horário, local, equipe, origem do atendimento e sequência das diligências.",
+        "Identificar no texto a origem de cada informação relevante: observação da guarnição, declaração da vítima, testemunha ou envolvido.",
+        "Relacionar objetos, documentos, vestígios e destino dado a cada item.",
+        "Registrar o encerramento e o destino das partes, quando aplicável."
+      ],
+      "alerts": [
+        "Não usar conclusão jurídica como substituto da descrição dos fatos concretos.",
+        "Não omitir circunstância relevante nem inserir fato não confirmado."
+      ],
+      "references": []
+    },
+    {
+      "id": "abordagem",
+      "types": [
+        "abordagem"
+      ],
+      "keywords": [
+        "abordagem",
+        "suspeita",
+        "busca pessoal"
+      ],
+      "questions": [
+        "Quais fatos objetivos, anteriores à abordagem, foram percebidos pela guarnição?",
+        "O local, horário, comportamento e demais circunstâncias foram descritos sem generalizações?"
+      ],
+      "procedures": [
+        "Descrever objetivamente os elementos que motivaram a intervenção.",
+        "Registrar o resultado da identificação, da busca e das consultas realizadas.",
+        "Caso nada ilícito seja localizado, registrar o encerramento e a liberação de forma objetiva."
+      ],
+      "alerts": [
+        "Evitar expressões vagas desacompanhadas de elementos concretos.",
+        "A base demonstrativa não define, por si só, a legalidade da abordagem."
+      ],
+      "references": [
+        "Inserir POP e base legal revisados"
+      ]
+    },
+    {
+      "id": "drogas-consumo",
+      "types": [
+        "drogas_consumo"
+      ],
+      "keywords": [
+        "maconha",
+        "cocaína",
+        "cocaina",
+        "entorpecente",
+        "droga"
+      ],
+      "questions": [
+        "Qual era a quantidade aproximada, o acondicionamento e o local exato onde a substância foi encontrada?",
+        "Havia outros objetos ou circunstâncias relevantes que precisem ser descritos?"
+      ],
+      "procedures": [
+        "Registrar características externas da substância sem afirmar laudo ainda inexistente.",
+        "Relacionar forma de acondicionamento, quantidade, local da localização e declaração do abordado.",
+        "Conferir o procedimento vigente para apreensão, documentação e encaminhamento."
+      ],
+      "alerts": [
+        "Não afirmar composição química sem exame ou constatação técnica prevista.",
+        "Não classificar automaticamente a finalidade apenas pela quantidade."
+      ],
+      "references": [
+        "Inserir Lei de Drogas, POP e orientações vigentes"
+      ]
+    },
+    {
+      "id": "trafico",
+      "types": [
+        "trafico"
+      ],
+      "keywords": [
+        "tráfico",
+        "trafico",
+        "venda",
+        "porções",
+        "porcoes",
+        "balança",
+        "balanca"
+      ],
+      "questions": [
+        "Quais circunstâncias concretas indicavam comércio, guarda, entrega ou distribuição?",
+        "Foram individualizados os objetos encontrados e o local de cada apreensão?"
+      ],
+      "procedures": [
+        "Descrever separadamente condutas observadas, declarações, apreensões e diligências.",
+        "Registrar quantidade, acondicionamento, dinheiro, instrumentos, comunicações e demais circunstâncias, se realmente existentes.",
+        "Preservar e relacionar os objetos conforme o procedimento vigente."
+      ],
+      "alerts": [
+        "Evitar transformar suspeita ou denúncia isolada em certeza narrativa.",
+        "Ingresso domiciliar exige registro específico de fundamento juridicamente válido."
+      ],
+      "references": [
+        "Inserir legislação e jurisprudência revisadas"
+      ]
+    },
+    {
+      "id": "violencia-domestica",
+      "types": [
+        "violencia_domestica"
+      ],
+      "keywords": [
+        "companheira",
+        "esposa",
+        "marido",
+        "agressão",
+        "agressao",
+        "ameaça",
+        "ameaca"
+      ],
+      "questions": [
+        "A vítima relatou risco atual, lesões, ameaças anteriores ou presença de armas?",
+        "Havia crianças, pessoas vulneráveis ou necessidade de afastamento imediato do agressor?"
+      ],
+      "procedures": [
+        "Priorizar segurança da vítima e separação dos envolvidos durante a coleta inicial das informações.",
+        "Registrar lesões aparentes, danos, estado emocional, testemunhas e necessidade de atendimento médico.",
+        "Conferir medidas de proteção e encaminhamentos previstos no procedimento vigente."
+      ],
+      "alerts": [
+        "Evitar colocar vítima e suspeito em situação de confronto durante a coleta inicial.",
+        "Não minimizar risco por ausência de lesão aparente."
+      ],
+      "references": [
+        "Inserir Lei Maria da Penha e POP vigentes"
+      ]
+    },
+    {
+      "id": "transito",
+      "types": [
+        "transito"
+      ],
+      "keywords": [
+        "veículo",
+        "veiculo",
+        "colisão",
+        "colisao",
+        "acidente",
+        "condutor"
+      ],
+      "questions": [
+        "Foram registrados posição dos veículos, danos aparentes, sinalização, condições da via e versões dos condutores?",
+        "Havia feridos, alteração da capacidade psicomotora ou necessidade de remoção?"
+      ],
+      "procedures": [
+        "Priorizar segurança do local e atendimento a feridos.",
+        "Registrar identificação, documentação, danos, sinalização, condições da via e providências adotadas.",
+        "Relacionar fotografias, testemunhas e eventual retirada ou remoção de veículos."
+      ],
+      "alerts": [
+        "Distinguir observação da guarnição da versão fornecida pelos condutores.",
+        "Não atribuir responsabilidade civil ou criminal sem descrever os elementos concretos."
+      ],
+      "references": [
+        "Inserir CTB e POP vigentes"
+      ]
+    },
+    {
+      "id": "apoio-area",
+      "types": [
+        "apoio_area"
+      ],
+      "keywords": [
+        "apoio",
+        "recobrimento",
+        "policiamento"
+      ],
+      "questions": [
+        "Quem solicitou o apoio, qual foi o período e qual atividade deixou de ser executada em razão do deslocamento?"
+      ],
+      "procedures": [
+        "Registrar solicitante, local apoiado, período, objetivo do apoio e resultado.",
+        "Quando pertinente, justificar de forma objetiva eventual impossibilidade de cumprir outra atividade prevista."
+      ],
+      "alerts": [
+        "Evitar linguagem opinativa; registrar somente determinação recebida, deslocamento e consequência operacional."
+      ],
+      "references": [
+        "Inserir norma interna aplicável"
+      ]
+    }
+  ]
+}

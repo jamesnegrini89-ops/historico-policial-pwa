@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2740">
+  <meta name="description" content="PWA offline para apoio à redação de históricos policiais e consulta de procedimentos locais.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>Histórico Policial Offline</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">PWA OFFLINE</p>
+      <h1>Histórico Policial</h1>
+      <p class="subtitle">Apoio à redação e conferência de procedimentos — dados salvos somente neste aparelho.</p>
+    </div>
+    <div class="header-actions">
+      <span id="connectionBadge" class="badge">Verificando conexão…</span>
+      <button id="installButton" class="button secondary" hidden>Instalar aplicativo</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notice warning">
+      <strong>Atenção:</strong> esta versão não substitui POP, legislação, orientação da Corporação, autoridade policial ou avaliação jurídica.
+      O sistema não deve inventar fatos e deve ser usado somente como apoio de redação e conferência.
+    </section>
+
+    <nav class="tabs" aria-label="Seções do aplicativo">
+      <button class="tab active" data-tab="editor">Nova ocorrência</button>
+      <button class="tab" data-tab="saved">Históricos salvos</button>
+      <button class="tab" data-tab="base">Base de procedimentos</button>
+      <button class="tab" data-tab="laws">Legislação</button>
+      <button class="tab" data-tab="about">Sobre e segurança</button>
+    </nav>
+
+    <section id="editor" class="tab-panel active">
+      <div class="grid two-columns">
+        <article class="card">
+          <h2>1. Dados da ocorrência</h2>
+
+          <label for="occurrenceType">Tipo principal</label>
+          <select id="occurrenceType">
+            <option value="">Selecione</option>
+            <optgroup label="Técnica e documentação">
+              <option value="abordagem">Abordagem / busca pessoal</option>
+              <option value="atitude_suspeita">Pessoa em atitude suspeita</option>
+              <option value="prisao">Prisão em flagrante / algemas</option>
+              <option value="mandado">Cumprimento de mandado</option>
+              <option value="preservacao_local">Preservação de local / cadeia de custódia</option>
+              <option value="perseguicao_veiculo">Acompanhamento ou perseguição</option>
+              <option value="conducao_preso">Condução de preso ou apreendido</option>
+              <option value="documentacao">Documentação operacional</option>
+              <option value="apoio_area">Apoio / recobrimento de área</option>
+            </optgroup>
+            <optgroup label="Crimes e contravenções">
+              <option value="homicidio">Homicídio</option>
+              <option value="feminicidio">Feminicídio</option>
+              <option value="roubo">Roubo</option>
+              <option value="furto">Furto</option>
+              <option value="trafico">Tráfico de drogas</option>
+              <option value="drogas_consumo">Posse de drogas</option>
+              <option value="arma_fogo">Arma de fogo / munição</option>
+              <option value="lesao_corporal">Lesão corporal</option>
+              <option value="vias_fato">Vias de fato ou rixa</option>
+              <option value="dano">Dano</option>
+              <option value="ameaca_injuria">Ameaça, injúria ou difamação</option>
+              <option value="perseguicao_perturbacao">Perseguição ou perturbação</option>
+              <option value="desacato">Desacato</option>
+              <option value="desobediencia">Desobediência</option>
+              <option value="jogos_azar">Jogos de azar</option>
+              <option value="direito_autoral">Violação de direito autoral</option>
+              <option value="exercicio_ilegal">Exercício ilegal de profissão</option>
+            </optgroup>
+            <optgroup label="Proteção e vulnerabilidade">
+              <option value="violencia_domestica">Violência doméstica contra a mulher</option>
+              <option value="monitoramento_agressor">Monitoramento eletrônico do agressor</option>
+              <option value="crianca_adolescente">Criança ou adolescente</option>
+              <option value="henry_borel">Fiscalização MPU - Lei Henry Borel</option>
+              <option value="saude_mental">Emergência em saúde mental</option>
+              <option value="crise_suicida">Pessoa em crise suicida</option>
+              <option value="pessoa_perdida">Pessoa perdida</option>
+            </optgroup>
+            <optgroup label="Trânsito">
+              <option value="transito_danos">Acidente com danos materiais</option>
+              <option value="transito_sem_habilitacao">Direção sem habilitação</option>
+              <option value="transito_alcool">Álcool ou capacidade psicomotora alterada</option>
+              <option value="transito_lesao">Lesão corporal no trânsito</option>
+              <option value="transito_homicidio">Homicídio culposo no trânsito</option>
+              <option value="estrangeiros">Estrangeiro ou veículo estrangeiro</option>
+            </optgroup>
+            <optgroup label="Ocorrências especiais">
+              <option value="encontro_cadaver">Encontro de cadáver</option>
+              <option value="bomba">Ameaça ou ocorrência com bomba</option>
+              <option value="refem">Refém localizado</option>
+              <option value="agressor_ativo">Agressor ativo</option>
+              <option value="sequestro">Sequestro relâmpago</option>
+              <option value="crime_financeiro">Roubo ou furto a estabelecimento financeiro</option>
+              <option value="alarme_bancario">Disparo de alarme bancário</option>
+              <option value="manifestacao">Manifestação em via ou local público</option>
+              <option value="evento_religioso">Ocorrência em evento religioso</option>
+              <option value="apoio_samu">Apoio à equipe do SAMU</option>
+              <option value="animais_via">Animais em via pública</option>
+              <option value="objeto_encontrado">Objeto encontrado ou recuperado</option>
+              <option value="seguranca_privada">Segurança privada ou portaria</option>
+              <option value="cac">Caçador, atirador ou colecionador</option>
+              <option value="flanelinha">Guardador autônomo de veículo</option>
+              <option value="encerramento">Encerramento de ocorrência</option>
+              <option value="outros">Outros</option>
+            </optgroup>
+          </select>
+
+          <div class="grid two-columns compact">
+            <div>
+              <label for="dateTime">Data e hora</label>
+              <input id="dateTime" type="datetime-local">
+            </div>
+            <div>
+              <label for="location">Local</label>
+              <input id="location" type="text" placeholder="Ex.: via pública, bairro, município">
+            </div>
+          </div>
+
+          <label for="team">Guarnição / equipe</label>
+          <input id="team" type="text" placeholder="Ex.: guarnição de serviço">
+
+          <label for="summary">Resumo do que foi constatado</label>
+          <textarea id="summary" rows="8" placeholder="Descreva somente fatos observados, declarações identificadas como declarações e diligências realizadas."></textarea>
+          <p class="hint">Evite inserir CPF, telefone, endereço completo, dados de crianças ou informação sigilosa.</p>
+
+          <label for="materials">Objetos, documentos ou materiais relacionados</label>
+          <textarea id="materials" rows="3" placeholder="Ex.: uma porção de substância, aparelho celular, veículo, documentos apresentados"></textarea>
+
+          <label for="actions">Providências já adotadas</label>
+          <textarea id="actions" rows="4" placeholder="Ex.: identificação, busca, apreensão, contato com vítima, encaminhamento, registro fotográfico"></textarea>
+
+          <label for="missingInfo">Informações ainda não confirmadas</label>
+          <textarea id="missingInfo" rows="3" placeholder="Ex.: autoria não identificada; origem do objeto não confirmada"></textarea>
+
+          <fieldset>
+            <legend>Elementos presentes</legend>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" value="abordagem" class="fact-check"> Houve abordagem</label>
+              <label><input type="checkbox" value="busca_pessoal" class="fact-check"> Houve busca pessoal</label>
+              <label><input type="checkbox" value="apreensao" class="fact-check"> Houve apreensão</label>
+              <label><input type="checkbox" value="testemunha" class="fact-check"> Houve testemunha</label>
+              <label><input type="checkbox" value="vitima" class="fact-check"> Houve vítima</label>
+              <label><input type="checkbox" value="conducao" class="fact-check"> Houve condução</label>
+              <label><input type="checkbox" value="uso_forca" class="fact-check"> Houve uso da força</label>
+              <label><input type="checkbox" value="ingresso_domicilio" class="fact-check"> Houve ingresso em domicílio</label>
+            </div>
+          </fieldset>
+
+          <div class="grid two-columns compact">
+            <div>
+              <label for="outputMode">Formato do histórico</label>
+              <select id="outputMode">
+                <option value="complete">Completo e objetivo</option>
+                <option value="500">Até 500 caracteres</option>
+              </select>
+            </div>
+            <div>
+              <label for="historyTitle">Título para salvar</label>
+              <input id="historyTitle" type="text" placeholder="Ex.: Apoio em São Pedro do Sul">
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="generateButton" class="button primary">Gerar histórico e orientações</button>
+            <button id="clearButton" class="button ghost">Limpar formulário</button>
+          </div>
+        </article>
+
+        <article class="card output-card">
+          <h2>2. Resultado</h2>
+
+          <div class="result-block">
+            <div class="result-header">
+              <h3>Histórico sugerido</h3>
+              <span id="charCount" class="counter">0 caracteres</span>
+            </div>
+            <textarea id="historyOutput" rows="13" placeholder="O histórico será gerado aqui. Você poderá revisar e editar."></textarea>
+            <div class="button-row">
+              <button id="copyButton" class="button secondary">Copiar</button>
+              <button id="saveButton" class="button secondary">Salvar no aparelho</button>
+              <button id="exportButton" class="button ghost">Exportar TXT</button>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <h3>Pontos a confirmar</h3>
+            <ul id="questionsOutput" class="result-list">
+              <li>Preencha o formulário e gere a análise.</li>
+            </ul>
+          </div>
+
+          <div class="result-block">
+            <h3>Procedimentos sugeridos para conferência</h3>
+            <ul id="proceduresOutput" class="result-list">
+              <li>A base local será consultada conforme o tipo e as palavras do relato.</li>
+            </ul>
+          </div>
+
+          <div class="result-block">
+            <h3>POPs relacionados</h3>
+            <ul id="popReferencesOutput" class="result-list">
+              <li>Os POPs mais aderentes serão indicados após a análise.</li>
+            </ul>
+          </div>
+
+          <div class="result-block">
+            <h3>Base legal relacionada</h3>
+            <ul id="legalOutput" class="result-list">
+              <li>A base jurídica será relacionada conforme o tipo e os fatos descritos.</li>
+            </ul>
+          </div>
+
+          <div class="result-block">
+            <h3>Alertas</h3>
+            <ul id="alertsOutput" class="result-list alert-list">
+              <li>Não acrescente fatos que não tenham sido constatados ou declarados.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="saved" class="tab-panel">
+      <article class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Históricos salvos neste aparelho</h2>
+            <p class="hint">Os dados não são enviados para servidor.</p>
+          </div>
+          <button id="deleteAllButton" class="button danger">Apagar todos</button>
+        </div>
+        <div id="savedList" class="saved-list">
+          <p>Nenhum histórico salvo.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="base" class="tab-panel">
+      <article class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Base local de procedimentos</h2>
+            <p class="hint">A base importada fica no IndexedDB deste navegador e continua disponível offline.</p>
+          </div>
+          <span id="procedureBaseBadge" class="badge law-badge">Carregando…</span>
+        </div>
+
+        <div class="notice warning law-notice">
+          O POP BM 2026 informa destinação ao público interno. Não envie o arquivo JSON do POP para repositório público.
+          Publique somente os arquivos do aplicativo e importe a base diretamente no seu aparelho.
+        </div>
+
+        <div class="grid two-columns compact">
+          <div>
+            <label for="baseFile">Importar base POP em JSON</label>
+            <input id="baseFile" type="file" accept=".json,application/json">
+          </div>
+          <div>
+            <label for="baseSearch">Pesquisar no POP carregado</label>
+            <input id="baseSearch" type="search" placeholder="Ex.: tráfico, algemas, acidente, saúde mental">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="importBaseButton" class="button primary">Importar e ativar base</button>
+          <button id="restoreBaseButton" class="button ghost">Remover POP e restaurar base padrão</button>
+          <button id="exportBaseButton" class="button secondary">Exportar base ativa</button>
+        </div>
+
+        <div id="baseStatus" class="status-box">Carregando base…</div>
+        <div id="baseList" class="law-list">
+          <p>Carregando procedimentos…</p>
+        </div>
+      </article>
+    </section>
+
+
+    <section id="laws" class="tab-panel">
+      <article class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Legislação e jurisprudência para consulta offline</h2>
+            <p class="hint">Base federal resumida, revisada em 01/07/2026. Os links oficiais exigem internet.</p>
+          </div>
+          <span id="lawBaseStatus" class="badge law-badge">Carregando…</span>
+        </div>
+
+        <label for="lawSearch">Pesquisar por lei, artigo ou assunto</label>
+        <input id="lawSearch" type="search" placeholder="Ex.: busca pessoal, domicílio, drogas, trânsito, algemas">
+
+        <div class="notice warning law-notice">
+          Os textos exibidos são resumos de apoio. Em caso de dúvida, consulte a redação oficial consolidada,
+          o POP, as normas do Rio Grande do Sul e a orientação da autoridade competente.
+        </div>
+
+        <div id="lawList" class="law-list">
+          <p>Carregando base jurídica…</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" class="tab-panel">
+      <article class="card">
+        <h2>Privacidade e uso responsável</h2>
+        <ul class="result-list">
+          <li>O aplicativo funciona offline após a primeira abertura pelo GitHub Pages.</li>
+          <li>Históricos e base importada ficam armazenados somente no navegador do aparelho.</li>
+          <li>Limpar dados do navegador pode apagar os registros.</li>
+          <li>Não use o GitHub como banco de dados de ocorrências.</li>
+          <li>Não publique no GitHub a base JSON extraída do POP destinado ao público interno.</li>
+          <li>Importe o POP localmente pelo próprio aplicativo e mantenha somente o app público no GitHub.</li>
+          <li>Revise o histórico antes de utilizar em qualquer sistema oficial.</li>
+          <li>A versão da base deve ser identificada e atualizada quando houver alteração normativa.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Histórico Policial Offline</span>
+    <span id="appVersion">Versão 1.2.0</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/db.js"></script>
+  <script src="./js/rules.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
